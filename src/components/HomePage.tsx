@@ -370,9 +370,9 @@ export default function HomePage() {
 
       {/* HERO — split screen */}
       <section id="top" className="relative pt-24 lg:pt-28 overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[calc(100svh-6rem)]">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch min-h-[calc(100svh-6rem)]">
           {/* LEFT — copy */}
-          <div className="py-10 lg:py-20">
+          <div className="flex flex-col justify-center py-10 lg:py-20">
             <FadeIn>
               <SectionLabel>İstanbul · Bahçelievler · 7/24</SectionLabel>
             </FadeIn>
