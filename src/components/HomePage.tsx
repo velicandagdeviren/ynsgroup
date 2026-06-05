@@ -369,7 +369,7 @@ export default function HomePage() {
       </AnimatePresence>
 
       {/* HERO — split screen */}
-      <section id="top" className="relative pt-24 lg:pt-28">
+      <section id="top" className="relative pt-24 lg:pt-28 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[calc(100svh-6rem)]">
           {/* LEFT — copy */}
           <div className="py-10 lg:py-20">
@@ -453,7 +453,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative aspect-[4/5] lg:aspect-auto lg:h-[88vh] lg:max-h-[820px] rounded-[2rem] overflow-hidden bg-muted"
+            className="relative aspect-[4/5] lg:aspect-auto lg:self-stretch lg:min-h-[600px] lg:max-h-[820px] rounded-[2rem] overflow-hidden bg-muted"
           >
             <img
               src={heroImg}
