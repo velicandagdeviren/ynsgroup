@@ -6,9 +6,10 @@ import {
   useRouter,
   HeadContent,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import SplashScreen from "../components/SplashScreen";
 
 function NotFoundComponent() {
   return (
@@ -92,10 +93,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Splash ekranı yalnızca ilk sayfa yüklemesinde gösterilir.
+  // sessionStorage kullanarak sekme yeniden açılmadıkça tekrar çıkmaz.
+  const [splashDone, setSplashDone] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return sessionStorage.getItem("splash_shown") === "1";
+  });
+
+  const handleSplashDone = () => {
+    sessionStorage.setItem("splash_shown", "1");
+    setSplashDone(true);
+  };
 
   return (
     <QueryClientProvider client={queryClient}>
       <HeadContent />
+      {!splashDone && <SplashScreen onDone={handleSplashDone} />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
