@@ -22,7 +22,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   areaServed: "İstanbul",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "00:00",
     closes: "23:59",
   },
@@ -37,11 +37,46 @@ const FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "İlaçlama ne kadar sürer?", acceptedAnswer: { "@type": "Answer", text: "Standart bir daire uygulaması 30-60 dakika arasında tamamlanır. Uygulama sonrası 2-4 saat havalandırma önerilir." } },
-    { "@type": "Question", name: "Evcil hayvanlar için güvenli mi?", acceptedAnswer: { "@type": "Answer", text: "Kullandığımız ürünler Sağlık Bakanlığı onaylıdır ve insan ile evcil hayvan sağlığına zarar vermez." } },
-    { "@type": "Question", name: "Garantili hizmet veriyor musunuz?", acceptedAnswer: { "@type": "Answer", text: "Tüm uygulamalarımız yazılı garanti kapsamındadır. Garanti süresince ücretsiz tekrar uygulama yapılır." } },
-    { "@type": "Question", name: "Hangi bölgelere hizmet veriyorsunuz?", acceptedAnswer: { "@type": "Answer", text: "İstanbul'un tüm Avrupa ve Anadolu yakası ilçelerine 7/24 hizmet vermekteyiz." } },
-    { "@type": "Question", name: "Fiyatlar nasıl belirleniyor?", acceptedAnswer: { "@type": "Answer", text: "Fiyatlandırma; alan büyüklüğü, haşere türü ve uygulama yöntemine göre belirlenir. Ücretsiz keşif sonrası net fiyat verilir." } },
+    {
+      "@type": "Question",
+      name: "İlaçlama ne kadar sürer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Standart bir daire uygulaması 30-60 dakika arasında tamamlanır. Uygulama sonrası 2-4 saat havalandırma önerilir.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Evcil hayvanlar için güvenli mi?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Kullandığımız ürünler Sağlık Bakanlığı onaylıdır ve insan ile evcil hayvan sağlığına zarar vermez.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Garantili hizmet veriyor musunuz?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Tüm uygulamalarımız yazılı garanti kapsamındadır. Garanti süresince ücretsiz tekrar uygulama yapılır.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Hangi bölgelere hizmet veriyorsunuz?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "İstanbul'un tüm Avrupa ve Anadolu yakası ilçelerine 7/24 hizmet vermekteyiz.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Fiyatlar nasıl belirleniyor?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Fiyatlandırma; alan büyüklüğü, haşere türü ve uygulama yöntemine göre belirlenir. Ücretsiz keşif sonrası net fiyat verilir.",
+      },
+    },
   ],
 };
 
@@ -50,7 +85,11 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { name: "keywords", content: "istanbul böcek ilaçlama, bahçelievler böcek ilaçlama, hamamböceği ilaçlama istanbul, fare ilaçlama istanbul, profesyonel haşere kontrolü, tahtakurusu ilaçlama, apartman ilaçlama" },
+      {
+        name: "keywords",
+        content:
+          "istanbul böcek ilaçlama, bahçelievler böcek ilaçlama, hamamböceği ilaçlama istanbul, fare ilaçlama istanbul, profesyonel haşere kontrolü, tahtakurusu ilaçlama, apartman ilaçlama",
+      },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },

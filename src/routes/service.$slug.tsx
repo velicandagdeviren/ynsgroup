@@ -1,8 +1,22 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { getService, services, type ServiceData } from "@/lib/seo/services-data";
-import { SeoHeader, SeoFooter, Breadcrumbs, CallCTA, MapEmbed, Checklist } from "@/components/seo/SeoPage";
-import { COMPANY, PHONE_TEL, PHONE_DISPLAY, ADDRESS_FULL, RATING, REVIEW_COUNT } from "@/lib/seo/constants";
+import {
+  SeoHeader,
+  SeoFooter,
+  Breadcrumbs,
+  CallCTA,
+  MapEmbed,
+  Checklist,
+} from "@/components/seo/SeoPage";
+import {
+  COMPANY,
+  PHONE_TEL,
+  PHONE_DISPLAY,
+  ADDRESS_FULL,
+  RATING,
+  REVIEW_COUNT,
+} from "@/lib/seo/constants";
 
 export const Route = createFileRoute("/service/$slug")({
   loader: ({ params }) => {
@@ -33,10 +47,19 @@ export const Route = createFileRoute("/service/$slug")({
             "@context": "https://schema.org",
             "@type": "Service",
             name: service.title,
-            provider: { "@type": "PestControlService", name: COMPANY, telephone: PHONE_TEL, address: ADDRESS_FULL },
+            provider: {
+              "@type": "PestControlService",
+              name: COMPANY,
+              telephone: PHONE_TEL,
+              address: ADDRESS_FULL,
+            },
             areaServed: "İstanbul",
             description: service.metaDesc,
-            aggregateRating: { "@type": "AggregateRating", ratingValue: RATING, reviewCount: String(REVIEW_COUNT) },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: RATING,
+              reviewCount: String(REVIEW_COUNT),
+            },
           }),
         },
         {
@@ -58,8 +81,18 @@ export const Route = createFileRoute("/service/$slug")({
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Anasayfa", item: "/" },
-              { "@type": "ListItem", position: 2, name: "Hizmetler", item: "/service/hamambocegi-ilaclama" },
-              { "@type": "ListItem", position: 3, name: service.pest, item: `/service/${params.slug}` },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Hizmetler",
+                item: "/service/hamambocegi-ilaclama",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: service.pest,
+                item: `/service/${params.slug}`,
+              },
             ],
           }),
         },
@@ -67,7 +100,9 @@ export const Route = createFileRoute("/service/$slug")({
     };
   },
   notFoundComponent: () => (
-    <div className="min-h-screen grid place-items-center"><p>Hizmet bulunamadı.</p></div>
+    <div className="min-h-screen grid place-items-center">
+      <p>Hizmet bulunamadı.</p>
+    </div>
   ),
   component: ServicePage,
 });
@@ -79,17 +114,24 @@ function ServicePage() {
     <div className="min-h-screen bg-background text-foreground">
       <SeoHeader />
       <main className="max-w-[1100px] mx-auto px-5 pt-8 pb-16">
-        <Breadcrumbs items={[
-          { label: "Anasayfa", to: "/" },
-          { label: "Hizmetler" },
-          { label: service.pest },
-        ]} />
+        <Breadcrumbs
+          items={[{ label: "Anasayfa", to: "/" }, { label: "Hizmetler" }, { label: service.pest }]}
+        />
         <header className="mt-8 mb-12">
           <div className="text-xs uppercase tracking-[0.2em] text-secondary">Hizmet · İstanbul</div>
-          <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl text-primary leading-tight">{service.title}</h1>
-          <p className="mt-5 text-lg text-muted-foreground max-w-3xl leading-relaxed">{service.intro}</p>
+          <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl text-primary leading-tight">
+            {service.title}
+          </h1>
+          <p className="mt-5 text-lg text-muted-foreground max-w-3xl leading-relaxed">
+            {service.intro}
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-medium">Hemen Ara · {PHONE_DISPLAY}</a>
+            <a
+              href={`tel:${PHONE_TEL}`}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-medium"
+            >
+              Hemen Ara · {PHONE_DISPLAY}
+            </a>
           </div>
         </header>
 
@@ -121,7 +163,9 @@ function ServicePage() {
           <ol className="grid md:grid-cols-2 gap-4">
             {service.process.map((p, i) => (
               <li key={p.title} className="rounded-2xl border border-border p-6 bg-card">
-                <div className="text-secondary font-serif text-2xl">{String(i + 1).padStart(2, "0")}</div>
+                <div className="text-secondary font-serif text-2xl">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
                 <div className="mt-2 font-serif text-xl text-primary">{p.title}</div>
                 <div className="text-sm text-muted-foreground mt-1">{p.desc}</div>
               </li>
@@ -157,7 +201,9 @@ function ServicePage() {
         <section className="mb-12">
           <h2 className="font-serif text-3xl text-primary mb-6">Hizmet Bölgesi</h2>
           <p className="text-foreground/85 leading-relaxed mb-4">
-            İstanbul'un Avrupa ve Anadolu yakasındaki tüm ilçelerine 7/24 hizmet veriyoruz. Bahçelievler, Bakırköy, Bağcılar, Küçükçekmece, Başakşehir, Esenler, Güngören, Zeytinburnu başta olmak üzere tüm bölgelere aynı gün servis sağlıyoruz.
+            İstanbul'un Avrupa ve Anadolu yakasındaki tüm ilçelerine 7/24 hizmet veriyoruz.
+            Bahçelievler, Bakırköy, Bağcılar, Küçükçekmece, Başakşehir, Esenler, Güngören,
+            Zeytinburnu başta olmak üzere tüm bölgelere aynı gün servis sağlıyoruz.
           </p>
         </section>
 
@@ -181,7 +227,12 @@ function ServicePage() {
                 const r = services.find((s) => s.slug === rs);
                 if (!r) return null;
                 return (
-                  <Link key={rs} to="/service/$slug" params={{ slug: rs }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border hover:border-secondary text-sm">
+                  <Link
+                    key={rs}
+                    to="/service/$slug"
+                    params={{ slug: rs }}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border hover:border-secondary text-sm"
+                  >
                     {r.title}
                   </Link>
                 );
